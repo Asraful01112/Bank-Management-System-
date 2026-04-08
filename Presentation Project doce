@@ -1,0 +1,92 @@
+#include <iostream>
+using namespace std;
+
+class Bank {
+private:
+    int accNo;
+    string name;
+    double balance;
+
+public:
+    void createAccount() {
+        cout << "\nEnter Account Number: ";
+        cin >> accNo;
+        cout << "Enter Name: ";
+        cin >> name;
+        cout << "Enter Initial Balance: ";
+        cin >> balance;
+    }
+
+    void deposit() {
+        double amount;
+        cout << "Enter Deposit Amount: ";
+        cin >> amount;
+        balance += amount;
+        cout << "Deposit Successful!\n";
+    }
+
+    void withdraw() {
+        double amount;
+        cout << "Enter Withdraw Amount: ";
+        cin >> amount;
+        if (amount > balance) {
+            cout << "Insufficient Balance!\n";
+        } else {
+            balance -= amount;
+            cout << "Withdraw Successful!\n";
+        }
+    }
+
+    void showBalance() {
+        cout << "Current Balance: " << balance << endl;
+    }
+
+    void display() {
+        cout << "\nAccount No: " << accNo;
+        cout << "\nName: " << name;
+        cout << "\nBalance: " << balance << endl;
+    }
+};
+
+int main() {
+    Bank b;
+    int choice;
+
+    do {
+        cout << "\n\n===== Bank Menu =====";
+        cout << "\n1. Create Account";
+        cout << "\n2. Deposit";
+        cout << "\n3. Withdraw";
+        cout << "\n4. Balance Check";
+        cout << "\n5. Show Display Account Details";
+        cout << "\n6. Exit";
+        cout << "\nEnter Choice: ";
+        cin >> choice;
+
+        switch (choice) {
+        case 1:
+            b.createAccount();
+            break;
+        case 2:
+            b.deposit();
+            break;
+        case 3:
+            b.withdraw();
+            break;
+        case 4:
+            b.showBalance();
+            break;
+        case 5:
+            b.display();
+            break;
+        case 6:
+            cout << "Exiting Program...\n";
+            break;
+        default:
+            cout << "Invalid Choice!\n";
+        }
+
+    } while (choice != 6);
+
+    return 0;
+}
